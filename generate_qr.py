@@ -1,4 +1,3 @@
-import html
 import os
 from pathlib import Path
 
@@ -14,7 +13,6 @@ def main():
         "name": os.environ.get("CARD_NAME", "").strip(),
         "email": os.environ.get("CARD_EMAIL", "").strip(),
         "phone number": os.environ.get("CARD_PHONE", "").strip(),
-        "title": os.environ.get("CARD_TITLE", "").strip(),
     }
     for label, value in fields.items():
         if not value:
@@ -25,13 +23,11 @@ def main():
     name = fields["name"]
     email = fields["email"]
     phone = fields["phone number"]
-    title = fields["title"]
     contact_text = "\n".join(
         [
-            title,
             f"Name: {name}",
-            f"Phone number: {phone}",
             f"Email: {email}",
+            f"Phone number: {phone}",
         ]
     )
 
@@ -46,37 +42,20 @@ def main():
     code.make(fit=True)
     code.make_image(fill_color="black", back_color="white").save(OUTPUT_DIR / "qr.png")
 
-    safe_name = html.escape(name)
-    safe_email = html.escape(email)
-    safe_phone = html.escape(phone)
-    safe_title = html.escape(title)
     (OUTPUT_DIR / "index.html").write_text(
         f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{safe_name} | Business card</title>
+  <title>Business card QR code</title>
   <style>
-    body {{ font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 2rem 1rem; background: #f4f6f8; color: #17202a; }}
-    main {{ max-width: 34rem; margin: 2rem auto; padding: 2rem; text-align: center; background: white; border-radius: 1rem; box-shadow: 0 0.5rem 2rem #17202a18; }}
-    img {{ display: block; width: min(100%, 22rem); height: auto; margin: 1rem auto; }}
-    a {{ display: inline-block; padding: 0.7rem 1rem; color: white; background: #0969da; border-radius: 0.5rem; text-decoration: none; }}
-    .details {{ margin: 1.5rem auto; text-align: left; width: fit-content; }}
+    body {{ display: grid; min-height: 100vh; place-items: center; margin: 0; background: #f4f6f8; }}
+    img {{ display: block; width: min(100vw, 22rem); height: auto; }}
   </style>
 </head>
 <body>
-  <main>
-    <h1>{safe_name}</h1>
-    <p>{safe_title}</p>
-    <p>Scan this code to view or save my contact details.</p>
-    <img src="qr.png" alt="Business card QR code for {safe_name}">
-    <p><a href="qr.png" download="business-card-qr.png">Download QR code (PNG)</a></p>
-    <div class="details">
-      <p><strong>Email:</strong> {safe_email}</p>
-      <p><strong>Phone:</strong> {safe_phone}</p>
-    </div>
-  </main>
+  <img src="qr.png" alt="QR code containing name, email, and phone number">
 </body>
 </html>
 """,

@@ -15,11 +15,6 @@ on:
         description: Phone number, preferably with country code
         required: true
         type: string
-      card_title:
-        description: Job title or profession to include
-        required: true
-        type: string
-
 permissions:
   contents: read
   pages: write
@@ -44,13 +39,12 @@ jobs:
           python-version: '3.x'
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Generate vCard QR code and page
+      - name: Generate plain-text QR code and page
         run: python generate_qr.py
         env:
           CARD_NAME: ${{ inputs.card_name }}
           CARD_EMAIL: ${{ inputs.card_email }}
           CARD_PHONE: ${{ inputs.card_phone }}
-          CARD_TITLE: ${{ inputs.card_title }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
