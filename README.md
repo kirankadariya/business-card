@@ -1,6 +1,6 @@
 # Business Card QR Code Generator
 
-Generate a vCard QR code with Python and publish it to GitHub Pages. Each run replaces the currently published business card.
+Generate a plain-text business-card QR code with Python and publish it to GitHub Pages. Each run replaces the currently published business card.
 
 ## Generate and deploy
 
@@ -8,7 +8,7 @@ Generate a vCard QR code with Python and publish it to GitHub Pages. Each run re
 2. Choose **Run workflow** and enter the name, email address, phone number, and job title or profession.
 3. Run the workflow. When it succeeds, view the QR code at <https://kirankadariya.github.io/business-card/> or download `qr.png` from the page.
 
-Scanning the QR code with a compatible phone camera or QR reader shows the contact details and typically offers to add them to Contacts.
+Scanning the QR code with a compatible phone camera or QR reader displays the title, name, phone number, and email as readable text.
 
 The first deployment may require enabling **Settings → Pages → Build and deployment → Source → GitHub Actions**. The workflow builds a static page and vCard QR image using Python, then publishes them with GitHub Pages. GitHub Pages cannot host a running Python web server, so generation is started from the Actions form.
 

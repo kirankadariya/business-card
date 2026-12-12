@@ -9,18 +9,6 @@ MAX_FIELD_LENGTH = 255
 OUTPUT_DIR = Path("site")
 
 
-def escape_vcard(value):
-    return (
-        value.strip()
-        .replace("\\", "\\\\")
-        .replace("\r\n", "\n")
-        .replace("\r", "\n")
-        .replace("\n", "\\n")
-        .replace(";", "\\;")
-        .replace(",", "\\,")
-    )
-
-
 def main():
     fields = {
         "name": os.environ.get("CARD_NAME", "").strip(),
@@ -38,16 +26,12 @@ def main():
     email = fields["email"]
     phone = fields["phone number"]
     title = fields["title"]
-    vcard = "\r\n".join(
+    contact_text = "\n".join(
         [
-            "BEGIN:VCARD",
-            "VERSION:3.0",
-            f"FN:{escape_vcard(name)}",
-            f"N:;{escape_vcard(name)};;;",
-            f"TITLE:{escape_vcard(title)}",
-            f"EMAIL;TYPE=INTERNET:{escape_vcard(email)}",
-            f"TEL;TYPE=VOICE:{escape_vcard(phone)}",
-            "END:VCARD",
+            title,
+            f"Name: {name}",
+            f"Phone number: {phone}",
+            f"Email: {email}",
         ]
     )
 
@@ -58,7 +42,7 @@ def main():
         box_size=10,
         border=4,
     )
-    code.add_data(vcard)
+    code.add_data(contact_text)
     code.make(fit=True)
     code.make_image(fill_color="black", back_color="white").save(OUTPUT_DIR / "qr.png")
 
