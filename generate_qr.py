@@ -26,6 +26,7 @@ def main():
         "name": os.environ.get("CARD_NAME", "").strip(),
         "email": os.environ.get("CARD_EMAIL", "").strip(),
         "phone number": os.environ.get("CARD_PHONE", "").strip(),
+        "title": os.environ.get("CARD_TITLE", "").strip(),
     }
     for label, value in fields.items():
         if not value:
@@ -36,12 +37,14 @@ def main():
     name = fields["name"]
     email = fields["email"]
     phone = fields["phone number"]
+    title = fields["title"]
     vcard = "\r\n".join(
         [
             "BEGIN:VCARD",
             "VERSION:3.0",
             f"FN:{escape_vcard(name)}",
             f"N:;{escape_vcard(name)};;;",
+            f"TITLE:{escape_vcard(title)}",
             f"EMAIL;TYPE=INTERNET:{escape_vcard(email)}",
             f"TEL;TYPE=VOICE:{escape_vcard(phone)}",
             "END:VCARD",
@@ -62,6 +65,7 @@ def main():
     safe_name = html.escape(name)
     safe_email = html.escape(email)
     safe_phone = html.escape(phone)
+    safe_title = html.escape(title)
     (OUTPUT_DIR / "index.html").write_text(
         f"""<!doctype html>
 <html lang="en">
@@ -80,6 +84,7 @@ def main():
 <body>
   <main>
     <h1>{safe_name}</h1>
+    <p>{safe_title}</p>
     <p>Scan this code to view or save my contact details.</p>
     <img src="qr.png" alt="Business card QR code for {safe_name}">
     <p><a href="qr.png" download="business-card-qr.png">Download QR code (PNG)</a></p>

@@ -15,6 +15,10 @@ on:
         description: Phone number, preferably with country code
         required: true
         type: string
+      card_title:
+        description: Job title or profession to include
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -46,6 +50,7 @@ jobs:
           CARD_NAME: ${{ inputs.card_name }}
           CARD_EMAIL: ${{ inputs.card_email }}
           CARD_PHONE: ${{ inputs.card_phone }}
+          CARD_TITLE: ${{ inputs.card_title }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
