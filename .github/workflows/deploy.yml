@@ -3,8 +3,16 @@ name: Build and deploy QR code
 on:
   workflow_dispatch:
     inputs:
-      qr_content:
-        description: Text, a URL, or vCard content to encode (max 4096 characters)
+      card_name:
+        description: Name to show on the business card
+        required: true
+        type: string
+      card_email:
+        description: Email address to include
+        required: true
+        type: string
+      card_phone:
+        description: Phone number, preferably with country code
         required: true
         type: string
 
@@ -29,10 +37,12 @@ jobs:
           python-version: '3.x'
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Generate QR code and page
+      - name: Generate vCard QR code and page
         run: python generate_qr.py
         env:
-          QR_CONTENT: ${{ inputs.qr_content }}
+          CARD_NAME: ${{ inputs.card_name }}
+          CARD_EMAIL: ${{ inputs.card_email }}
+          CARD_PHONE: ${{ inputs.card_phone }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
